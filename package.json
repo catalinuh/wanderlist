@@ -16,5 +16,6 @@
   "bugs": {
     "url": "https://github.com/catalinuh/wanderlist/issues"
   },
-  "homepage": "https://github.com/catalinuh/wanderlist#readme"
+  "homepage": "https://github.com/catalinuh/wanderlist#readme",
+  "dependencies": {}
 }
