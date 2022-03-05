@@ -9,6 +9,7 @@ import connectDB from './db/connect.js';
 
 // Routers
 import authRouter from './routes/authRoutes.js';
+import expsRouter from './routes/expsRoutes.js';
 
 // Middleware
 import notFoundMiddleware from './middleware/not-found.js';
@@ -25,6 +26,7 @@ app.get('/api/v1', (req, res) => {
 });
 
 app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/experiences', expsRouter);
 
 app.use(notFoundMiddleware);
 app.use(errorHandlerMiddleware);
