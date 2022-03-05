@@ -1,5 +1,9 @@
 const Logo = () => {
-  return <div>Logo</div>;
+  return (
+    <div>
+      <h2>Wanderlist</h2>
+    </div>
+  );
 };
 
 export default Logo;
