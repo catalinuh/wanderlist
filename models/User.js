@@ -7,7 +7,7 @@ const UserSchema = new mongoose.Schema({
   name: {
     type: String,
     required: [true, 'Please provide a name'],
-    minlength: 2,
+    minlength: 3,
     maxlength: 20,
     trim: true,
   },

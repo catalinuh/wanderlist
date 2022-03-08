@@ -63,6 +63,7 @@ const updateUser = async (req, res) => {
   user.email = email;
   user.name = name;
   user.lastName = lastName;
+  user.location = location;
 
   await user.save();
 
