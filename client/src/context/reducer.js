@@ -1,14 +1,6 @@
-import {
-  DISPLAY_ALERT,
-  CLEAR_ALERT,
-  REGISTER_USER_BEGIN,
-  REGISTER_USER_SUCCESS,
-  REGISTER_USER_ERROR,
-} from './actions';
+import { initialState } from './appContext';
 
 const reducer = (state, action) => {
-  const { token, user, userLocation, jobLocation } = action.payload;
-
   switch (action.type) {
     case 'SHOW_ALERT':
       return {
@@ -24,25 +16,65 @@ const reducer = (state, action) => {
         alertType: '',
         alertText: '',
       };
-    case 'REGISTER_USER_BEGIN':
+    case 'SETUP_USER_BEGIN':
       return { ...state, isLoading: true };
-    case 'REGISTER_USER_SUCCESS':
+    case 'SETUP_USER_SUCCESS':
       return {
         ...state,
         isLoading: false,
-        token,
-        user,
-        userLocation,
-        jobLocation,
+        token: action.payload.token,
+        user: action.payload.user,
+        userLocation: action.payload.userLocation,
+        jobLocation: action.payload.jobLocation,
         showAlert: true,
         alertType: 'success',
-        alertText: 'User created! Redirecting...',
+        alertText: action.payload.alertText,
       };
-    case 'REGISTER_USER_ERROR':
-      return;
-
+    case 'SETUP_USER_ERROR':
+      return {
+        ...state,
+        isLoading: false,
+        showAlert: true,
+        alertType: 'danger',
+        alertText: action.payload.msg,
+      };
+    case 'TOGGLE_SIDEBAR':
+      return {
+        ...state,
+        showSidebar: !state.showSidebar,
+      };
+    case 'LOGOUT_USER':
+      return {
+        ...initialState,
+        user: null,
+        token: null,
+        userLocation: '',
+        jobLocation: '',
+      };
+    case 'UPDATE_USER_BEGIN':
+      return { ...state, isLoading: true };
+    case 'UPDATE_USER_SUCCESS':
+      return {
+        ...state,
+        isLoading: false,
+        token: action.payload.token,
+        user: action.payload.user,
+        userLocation: action.payload.userLocation,
+        jobLocation: action.payload.jobLocation,
+        showAlert: true,
+        alertType: 'success',
+        alertText: 'User Profile Updated!',
+      };
+    case 'UPDATE_USER_ERROR':
+      return {
+        ...state,
+        isLoading: false,
+        showAlert: true,
+        alertType: 'danger',
+        alertText: action.payload.msg,
+      };
     default:
-      return state;
+      throw new Error('No such action: ', action.type);
   }
 };
 
