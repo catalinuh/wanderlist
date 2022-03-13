@@ -237,6 +237,79 @@ const AppProvider = ({ children }) => {
     clearAlert();
   };
 
+  const setEditExp = (id) => {
+    dispatch({ type: SET_EDIT_EXP, payload: { id } });
+  };
+  const editExp = async () => {
+    dispatch({ type: EDIT_EXP_BEGIN });
+    try {
+      const {
+        experienceLocation,
+        startDate,
+        endDate,
+        pictures,
+        notablePlaces,
+        journalEntry,
+      } = state;
+
+      await authFetch.patch(`/experiences/${state.editJobId}`, {
+        experienceLocation,
+        startDate,
+        endDate,
+        pictures,
+        notablePlaces,
+        journalEntry,
+      });
+
+      dispatch({ type: EDIT_EXP_SUCCESS });
+      dispatch({ type: CLEAR_VALUES });
+    } catch (err) {
+      if (err.response.status === 401) return;
+      dispatch({
+        type: EDIT_EXP_ERROR,
+        payload: { msg: err.response.data.msg },
+      });
+    }
+    clearAlert();
+  };
+
+  const deleteExp = async (expId) => {
+    dispatch({ type: DELETE_EXP_BEGIN });
+    try {
+      await authFetch.delete(`/experiences/${expId}`);
+      getExps();
+    } catch (err) {
+      console.log(err.response);
+      logoutUser();
+    }
+  };
+
+  const showStats = async () => {
+    dispatch({ type: SHOW_STATS_BEGIN });
+    try {
+      const { data } = await authFetch('/experiences/stats');
+      dispatch({
+        type: SHOW_STATS_SUCCESS,
+        payload: {
+          stats: data.defaultStats,
+        },
+      });
+    } catch (err) {
+      console.log(err.response);
+      logoutUser();
+    }
+
+    clearAlert();
+  };
+
+  const clearFilters = () => {
+    dispatch({ type: CLEAR_FILTERS });
+  };
+
+  const changePage = (page) => {
+    dispatch({ type: CHANGE_PAGE, payload: { page } });
+  };
+
   return (
     <AppContext.Provider
       value={{
@@ -251,6 +324,12 @@ const AppProvider = ({ children }) => {
         clearValues,
         createExp,
         getExps,
+        setEditExp,
+        editExp,
+        deleteExp,
+        showStats,
+        clearFilters,
+        changePage,
       }}
     >
       {children}
