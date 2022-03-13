@@ -19,3 +19,18 @@ export const CLEAR_VALUES = 'CLEAR_VALUES';
 export const CREATE_EXP_BEGIN = 'CREATE_EXP_BEGIN';
 export const CREATE_EXP_SUCCESS = 'CREATE_EXP_SUCCESS';
 export const CREATE_EXP_ERROR = 'CREATE_EXP_ERROR';
+
+export const GET_EXPS_BEGIN = 'GET_EXPS_BEGIN';
+export const GET_EXPS_SUCCESS = 'GET_EXPS_SUCCESS';
+
+export const SET_EDIT_EXP = 'SET_EDIT_EXP';
+
+export const DELETE_EXP_BEGIN = 'DELETE_EXP_BEGIN';
+
+export const EDIT_EXP_BEGIN = 'EDIT_EXP_BEGIN';
+export const EDIT_EXP_SUCCESS = 'EDIT_EXP_SUCCESS';
+export const EDIT_EXP_ERROR = 'EDIT_EXP_ERROR';
+
+export const CLEAR_FILTERS = 'CLEAR_FILTERS';
+
+export const CHANGE_PAGE = 'CHANGE_PAGE';

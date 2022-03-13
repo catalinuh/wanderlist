@@ -14,6 +14,20 @@ import {
   UPDATE_USER_ERROR,
   HANDLE_CHANGE,
   CLEAR_VALUES,
+  CREATE_EXP_BEGIN,
+  CREATE_EXP_SUCCESS,
+  CREATE_EXP_ERROR,
+  GET_EXPS_BEGIN,
+  GET_EXPS_SUCCESS,
+  SET_EDIT_EXP,
+  DELETE_EXP_BEGIN,
+  EDIT_EXP_BEGIN,
+  EDIT_EXP_SUCCESS,
+  EDIT_EXP_ERROR,
+  SHOW_STATS_BEGIN,
+  SHOW_STATS_SUCCESS,
+  CLEAR_FILTERS,
+  CHANGE_PAGE,
 } from './actions';
 import reducer from './reducer';
 
@@ -38,6 +52,14 @@ const initialState = {
   pictures: [],
   notablePlaces: [],
   journalEntry: '',
+  experiences: [],
+  totalExps: 0,
+  numOfPages: 1,
+  page: 1,
+  stats: {},
+  search: '',
+  sort: 'latest',
+  sortOptions: ['latest', 'oldest', 'a-z', 'z-a'],
 };
 
 const AppContext = React.createContext();
@@ -161,6 +183,60 @@ const AppProvider = ({ children }) => {
     dispatch({ type: CLEAR_VALUES });
   };
 
+  const createExp = async () => {
+    dispatch({ type: CREATE_EXP_BEGIN });
+    try {
+      const {
+        experienceLocation,
+        startDate,
+        endDate,
+        pictures,
+        notablePlaces,
+        journalEntry,
+      } = state;
+
+      await authFetch.post('/experiences', {
+        experienceLocation,
+        startDate,
+        endDate,
+        pictures,
+        notablePlaces,
+        journalEntry,
+      });
+
+      dispatch({ type: CREATE_EXP_SUCCESS });
+      dispatch({ type: CLEAR_VALUES });
+    } catch (err) {
+      if (err.response.status === 401) return;
+      dispatch({
+        type: CREATE_EXP_ERROR,
+        payload: { msg: err.response.data.msg },
+      });
+    }
+    clearAlert();
+  };
+
+  const getExps = async () => {
+    const { page, search, sort } = state;
+
+    let url = `/experiences?page=${page}&sort=${sort}`;
+    if (search) url = url + `&search=${search}`;
+
+    dispatch({ type: GET_EXPS_BEGIN });
+    try {
+      const { data } = await authFetch(url);
+      const { experiences, totalExps, numOfPages } = data;
+      dispatch({
+        type: GET_EXPS_SUCCESS,
+        payload: { experiences, totalExps, numOfPages },
+      });
+    } catch (err) {
+      console.log(err.response);
+      logoutUser();
+    }
+    clearAlert();
+  };
+
   return (
     <AppContext.Provider
       value={{
@@ -173,6 +249,8 @@ const AppProvider = ({ children }) => {
         updateUser,
         handleChange,
         clearValues,
+        createExp,
+        getExps,
       }}
     >
       {children}
