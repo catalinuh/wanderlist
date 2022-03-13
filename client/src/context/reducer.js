@@ -73,6 +73,25 @@ const reducer = (state, action) => {
         alertType: 'danger',
         alertText: action.payload.msg,
       };
+    case 'HANDLE_CHANGE':
+      return {
+        ...state,
+        page: 1,
+        [action.payload.name]: action.payload.value,
+      };
+    case 'CLEAR_VALUES':
+      return {
+        ...state,
+        isEditing: false,
+        editExpId: '',
+        showSidebar: false,
+        experienceLocation: state.userLocation || '',
+        startDate: '',
+        endDate: '',
+        pictures: [],
+        notablePlaces: [],
+        journalEntry: '',
+      };
     default:
       throw new Error('No such action: ', action.type);
   }

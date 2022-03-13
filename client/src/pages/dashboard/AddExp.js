@@ -1,5 +1,121 @@
+import { FormRow, Alert } from '../../components';
+import { useAppContext } from '../../context/appContext';
+
 const AddExp = () => {
-  return <div>AddExp</div>;
+  const {
+    isEditing,
+    showAlert,
+    displayAlert,
+    experienceLocation,
+    startDate,
+    endDate,
+    pictures,
+    notablePlaces,
+    journalEntry,
+    handleChange,
+    clearValues,
+  } = useAppContext();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!experienceLocation || !startDate || !endDate) {
+      displayAlert();
+      return;
+    }
+    console.log('create job');
+  };
+
+  const handleExpInput = (e) => {
+    const name = e.target.name;
+    const value = e.target.value;
+    handleChange({ name, value });
+  };
+
+  return (
+    <div>
+      <form className="form">
+        <h3>{isEditing ? 'edit job' : 'add job'} </h3>
+        {showAlert && <Alert />}
+
+        {/* location */}
+        <div className="form-center">
+          <FormRow
+            type="text"
+            labelText="Location"
+            name="experienceLocation"
+            value={experienceLocation}
+            handleChange={handleExpInput}
+          />
+
+          {/* start date */}
+          <FormRow
+            type="date"
+            labelText="Start Date"
+            name="startDate"
+            value={startDate}
+            handleChange={handleExpInput}
+          />
+
+          {/* end date */}
+          <FormRow
+            type="date"
+            labelText="End Date"
+            name="endDate"
+            value={endDate}
+            handleChange={handleExpInput}
+          />
+
+          {/* pictures */}
+          <FormRow
+            type="text"
+            labelText="Pictures"
+            name="pictures"
+            value={pictures}
+            handleChange={handleExpInput}
+          />
+
+          {/* notable places */}
+          <FormRow
+            type="text"
+            labelText="Notable Places"
+            name="notablePlaces"
+            value={notablePlaces}
+            handleChange={handleExpInput}
+          />
+
+          {/* journal entry */}
+          <label htmlFor="journalEntry">Journal Entry</label>
+          <textarea
+            type="textarea"
+            id="journalEntry"
+            name="journalEntry"
+            value={journalEntry}
+            onChange={handleExpInput}
+          />
+
+          <div className="btn-container">
+            <button
+              className="btn btn-block submit-btn"
+              type="submit"
+              onClick={handleSubmit}
+            >
+              submit
+            </button>
+            <button
+              className="btn btn-block clear-btn"
+              onClick={(e) => {
+                e.preventDefault();
+                clearValues();
+              }}
+            >
+              clear
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  );
 };
 
 export default AddExp;

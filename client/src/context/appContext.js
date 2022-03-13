@@ -12,6 +12,8 @@ import {
   UPDATE_USER_BEGIN,
   UPDATE_USER_SUCCESS,
   UPDATE_USER_ERROR,
+  HANDLE_CHANGE,
+  CLEAR_VALUES,
 } from './actions';
 import reducer from './reducer';
 
@@ -26,6 +28,8 @@ const initialState = {
   alertType: '',
   user: user ? JSON.parse(user) : null,
   token: token,
+  isEditing: false,
+  editExpId: '',
   userLocation: userLocation || '',
   showSidebar: false,
   experienceLocation: userLocation || '',
@@ -33,6 +37,7 @@ const initialState = {
   endDate: '',
   pictures: [],
   notablePlaces: [],
+  journalEntry: '',
 };
 
 const AppContext = React.createContext();
@@ -148,6 +153,14 @@ const AppProvider = ({ children }) => {
     clearAlert();
   };
 
+  const handleChange = ({ value, name }) => {
+    dispatch({ type: HANDLE_CHANGE, payload: { name, value } });
+  };
+
+  const clearValues = () => {
+    dispatch({ type: CLEAR_VALUES });
+  };
+
   return (
     <AppContext.Provider
       value={{
@@ -158,6 +171,8 @@ const AppProvider = ({ children }) => {
         toggleSidebar,
         logoutUser,
         updateUser,
+        handleChange,
+        clearValues,
       }}
     >
       {children}

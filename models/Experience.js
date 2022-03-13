@@ -20,6 +20,9 @@ const ExperienceSchema = new mongoose.Schema({
   notablePlaces: {
     type: [String],
   },
+  journalEntry: {
+    type: String,
+  },
 });
 
 export default mongoose.model('Experience', ExperienceSchema);
