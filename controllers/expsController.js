@@ -90,7 +90,17 @@ const updateExp = async (req, res) => {
 };
 
 const deleteExp = async (req, res) => {
-  res.send('delete exp');
+  const { id: expId } = req.params;
+
+  const experience = await Experience.findOne({ _id: expId });
+
+  if (!experience)
+    throw new NotFoundError(`No experience with id ${expId} found`);
+
+  checkPermissions(req.user, experience.createdBy);
+
+  await experience.remove();
+  res.status(StatusCodes.OK).json({ msg: 'Success! Experience removed' });
 };
 
 const showStats = async (req, res) => {
