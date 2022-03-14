@@ -25,7 +25,7 @@ const reducer = (state, action) => {
         token: action.payload.token,
         user: action.payload.user,
         userLocation: action.payload.userLocation,
-        jobLocation: action.payload.jobLocation,
+        experienceLocation: action.payload.experienceLocation,
         showAlert: true,
         alertType: 'success',
         alertText: action.payload.alertText,
@@ -49,7 +49,7 @@ const reducer = (state, action) => {
         user: null,
         token: null,
         userLocation: '',
-        jobLocation: '',
+        experienceLocation: '',
       };
     case 'UPDATE_USER_BEGIN':
       return { ...state, isLoading: true };
@@ -60,7 +60,7 @@ const reducer = (state, action) => {
         token: action.payload.token,
         user: action.payload.user,
         userLocation: action.payload.userLocation,
-        jobLocation: action.payload.jobLocation,
+        experienceLocation: action.payload.experienceLocation,
         showAlert: true,
         alertType: 'success',
         alertText: 'User Profile Updated!',
@@ -92,6 +92,94 @@ const reducer = (state, action) => {
         notablePlaces: [],
         journalEntry: '',
       };
+    case 'CREATE_EXP_BEGIN':
+      return { ...state, isLoading: true };
+    case 'CREATE_EXP_SUCCESS':
+      return {
+        ...state,
+        isLoading: false,
+        showAlert: true,
+        alertType: 'success',
+        alertText: 'New Experience Added!',
+      };
+    case 'CREATE_EXP_ERROR':
+      return {
+        ...state,
+        isLoading: false,
+        showAlert: true,
+        alertType: 'danger',
+        alertText: action.payload.msg,
+      };
+    case 'GET_EXPS_BEGIN':
+      return { ...state, isLoading: true, showAlert: false };
+    case 'GET_EXPS_SUCCESS':
+      return {
+        ...state,
+        isLoading: false,
+        experiences: action.payload.experiences,
+        totalExps: action.payload.totalExps,
+        numOfPages: action.payload.numOfPages,
+      };
+    case 'SET_EDIT_EXP':
+      const experience = state.experiences.find(
+        (exp) => exp._id === action.payload.id
+      );
+      const {
+        _id,
+        experienceLocation,
+        startDate,
+        endDate,
+        pictures,
+        notablePlaces,
+        journalEntry,
+      } = experience;
+      return {
+        ...state,
+        isEditing: true,
+        editExpId: _id,
+        experienceLocation,
+        startDate,
+        endDate,
+        pictures,
+        notablePlaces,
+        journalEntry,
+      };
+    case 'DELETE_EXP_BEGIN':
+      return { ...state, isLoading: true };
+    case 'EDIT_EXP_BEGIN':
+      return { ...state, isLoading: true };
+    case 'EDIT_EXP_SUCCESS':
+      return {
+        ...state,
+        isLoading: false,
+        showAlert: true,
+        alertType: 'success',
+        alertText: 'Experience updated!',
+      };
+    case 'EDIT_EXP_ERROR':
+      return {
+        ...state,
+        isLoading: false,
+        showAlert: true,
+        alertType: 'danger',
+        alertText: action.payload.msg,
+      };
+    case 'SHOW_STATS_BEGIN':
+      return { ...state, isLoading: true, showAlert: false };
+    case 'SHOW_STATS_SUCCESS':
+      return {
+        ...state,
+        isLoading: false,
+        stats: action.payload.stats,
+      };
+    case 'CLEAR_FILTERS':
+      return {
+        ...state,
+        search: '',
+        sort: 'latest',
+      };
+    case 'CHANGE_PAGE':
+      return { ...state, page: action.payload.page };
     default:
       throw new Error('No such action: ', action.type);
   }

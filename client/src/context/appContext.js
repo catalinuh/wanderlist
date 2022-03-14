@@ -252,7 +252,7 @@ const AppProvider = ({ children }) => {
         journalEntry,
       } = state;
 
-      await authFetch.patch(`/experiences/${state.editJobId}`, {
+      await authFetch.patch(`/experiences/${state.editExpId}`, {
         experienceLocation,
         startDate,
         endDate,
