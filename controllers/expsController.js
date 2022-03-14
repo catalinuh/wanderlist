@@ -1,6 +1,6 @@
 import Experience from '../models/Experience.js';
 import StatusCodes from 'http-status-codes';
-import { BadRequestError, UnauthenticatedError } from '../errors/index.js';
+import { BadRequestError } from '../errors/index.js';
 
 const createExp = async (req, res) => {
   const { location, startDate, endDate } = req.body;
