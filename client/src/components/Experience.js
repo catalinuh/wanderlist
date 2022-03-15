@@ -15,10 +15,11 @@ const Experience = ({
 }) => {
   const { setEditExp, deleteExp } = useAppContext();
 
+  console.log(experienceLocation);
   return (
     <div>
       <header>
-        <div className="main-icon">{experienceLocation.charAt(0)}</div>
+        <div className="main-icon">main icon</div>
         <div className="info">
           <h5>{experienceLocation}</h5>
           <p>{`${startDate} - ${endDate}`}</p>

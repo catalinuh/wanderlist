@@ -23,6 +23,11 @@ const ExperienceSchema = new mongoose.Schema({
   journalEntry: {
     type: String,
   },
+  createdBy: {
+    type: mongoose.Types.ObjectId,
+    red: 'User',
+    required: [true, 'Please provide user'],
+  },
 });
 
 export default mongoose.model('Experience', ExperienceSchema);

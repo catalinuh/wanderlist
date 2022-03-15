@@ -3,7 +3,8 @@ import moment from 'moment';
 
 import Experience from '../models/Experience.js';
 import StatusCodes from 'http-status-codes';
-import { BadRequestError } from '../errors/index.js';
+import { BadRequestError, NotFoundError } from '../errors/index.js';
+import checkPermissions from '../utils/checkPermissions.js';
 
 const createExp = async (req, res) => {
   const { location, startDate, endDate } = req.body;
@@ -59,7 +60,7 @@ const updateExp = async (req, res) => {
     journalEntry,
   } = req.body;
 
-  if (!location || !startDate || !endDate)
+  if (!experienceLocation || !startDate || !endDate)
     throw new BadRequestError('Please provide all values');
 
   const experience = await Experience.findOne({ _id: expId });
@@ -90,13 +91,13 @@ const updateExp = async (req, res) => {
 };
 
 const deleteExp = async (req, res) => {
-  const { id: expId } = req.params;
-
-  const experience = await Experience.findOne({ _id: expId });
-
-  if (!experience)
-    throw new NotFoundError(`No experience with id ${expId} found`);
-
+  const { id } = req.params;
+  console.log('id!!!!: ', id);
+  const experience = await Experience.findOne({ _id: id });
+  console.log(experience);
+  if (!experience) throw new NotFoundError(`No experience with id ${id} found`);
+  console.log('req.user: ', req.user);
+  console.log('experience.createdBy: ', experience.createdBy);
   checkPermissions(req.user, experience.createdBy);
 
   await experience.remove();
