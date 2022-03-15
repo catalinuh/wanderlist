@@ -5,7 +5,7 @@ import ExperienceInfo from './ExperienceInfo';
 
 const Experience = ({
   _id,
-  experienceLocation,
+  location,
   startDate,
   endDate,
   //   pictures,
@@ -15,22 +15,19 @@ const Experience = ({
 }) => {
   const { setEditExp, deleteExp } = useAppContext();
 
-  console.log(experienceLocation);
+  console.log(location);
   return (
     <div>
       <header>
         <div className="main-icon">main icon</div>
         <div className="info">
-          <h5>{experienceLocation}</h5>
+          <h5>{location}</h5>
           <p>{`${startDate} - ${endDate}`}</p>
         </div>
       </header>
       <div className="content">
         <div className="content-center">
-          <ExperienceInfo
-            icon={<FaLocationArrow />}
-            text={experienceLocation}
-          />
+          <ExperienceInfo icon={<FaLocationArrow />} text={location} />
         </div>
       </div>
       <footer>

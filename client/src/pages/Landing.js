@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import main from '../assets/images/main.svg';
 import Logo from '../components/Logo';
+// import Wrapper from '../assets/wrappers';
 
 const Landing = () => {
   return (
