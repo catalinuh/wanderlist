@@ -1,7 +1,7 @@
 const Logo = () => {
   return (
     <div>
-      <h2>Wanderlist</h2>
+      <h2 className="title">Wanderlist</h2>
     </div>
   );
 };
