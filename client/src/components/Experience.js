@@ -2,6 +2,7 @@ import { FaLocationArrow } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { useAppContext } from '../context/appContext';
 import ExperienceInfo from './ExperienceInfo';
+import Wrapper from '../assets/wrappers/Experience';
 
 const Experience = ({
   _id,
@@ -17,7 +18,7 @@ const Experience = ({
 
   console.log(location);
   return (
-    <div>
+    <Wrapper>
       <header>
         <div className="main-icon">main icon</div>
         <div className="info">
@@ -48,7 +49,7 @@ const Experience = ({
           </button>
         </div>
       </footer>
-    </div>
+    </Wrapper>
   );
 };
 

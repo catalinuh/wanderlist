@@ -1,5 +1,6 @@
 import { FormRow, Alert } from '../../components';
 import { useAppContext } from '../../context/appContext';
+import Wrapper from '../../assets/wrappers/DashboardFormPage';
 
 const AddExp = () => {
   const {
@@ -33,7 +34,7 @@ const AddExp = () => {
   };
 
   return (
-    <div>
+    <Wrapper>
       <form className="form">
         <h3>{isEditing ? 'edit job' : 'add job'} </h3>
         {showAlert && <Alert />}
@@ -114,7 +115,7 @@ const AddExp = () => {
           </div>
         </div>
       </form>
-    </div>
+    </Wrapper>
   );
 };
 

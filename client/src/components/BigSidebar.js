@@ -1,12 +1,13 @@
 import { useAppContext } from '../context/appContext';
 import Logo from './Logo';
 import NavLinks from './NavLinks';
+import Wrapper from '../assets/wrappers/BigSidebar';
 
 const BigSidebar = () => {
   const { showSidebar } = useAppContext();
 
   return (
-    <div
+    <Wrapper
       className={
         showSidebar ? 'sidebar-container' : 'sidebar-container show-sidebar'
       }
@@ -17,7 +18,7 @@ const BigSidebar = () => {
         </header>
         <NavLinks />
       </div>
-    </div>
+    </Wrapper>
   );
 };
 

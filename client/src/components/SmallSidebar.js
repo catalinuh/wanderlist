@@ -2,12 +2,13 @@ import { FaTimes } from 'react-icons/fa';
 import { useAppContext } from '../context/appContext';
 import Logo from './Logo';
 import NavLinks from './NavLinks';
+import Wrapper from '../assets/wrappers/SmallSidebar';
 
 const SmallSidebar = () => {
   const { showSidebar, toggleSidebar } = useAppContext();
 
   return (
-    <div
+    <Wrapper
       className={
         showSidebar ? 'sidebar-container show-sidebar' : 'sidebar-container'
       }
@@ -21,7 +22,7 @@ const SmallSidebar = () => {
         </header>
         <NavLinks toggleSidebar={toggleSidebar} />
       </div>
-    </div>
+    </Wrapper>
   );
 };
 

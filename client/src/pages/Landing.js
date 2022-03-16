@@ -5,7 +5,7 @@ import Wrapper from '../assets/wrappers/LandingPage';
 
 const Landing = () => {
   return (
-    <Wrapper>
+    <Wrapper classN me="landing" id="landing">
       <nav>
         <Logo />
       </nav>
@@ -13,16 +13,23 @@ const Landing = () => {
         {/* Info */}
         <div className="info">
           <h3 className="word">wanderlust</h3>
-          <h4 className="word">/ˈwändərˌləst/</h4>
+          <span>
+            <i>noun</i>
+          </span>
+
+          <h5 className="word">wan·​der·​lust | /ˈwändərˌləst/</h5>
           <p className="definition">
-            <i>noun</i> a strong desire to travel.
+            <i>noun</i>
+            <br />A strong desire to travel.
           </p>
 
           <h3 className="word">wanderlist</h3>
-          <h4 className="word">/ˈwändərˌlist/</h4>
+          <h5 className="word">wan·​der·​list | /ˈwändərˌlist/</h5>
           <p className="definition">
-            <i>noun</i> A place where you can record all of your favorite
-            traveling experiences!
+            <i>noun</i>
+            <br />
+            Your very own virtual journal where you can record all of your
+            favorite traveling experiences!
           </p>
           <Link to="/register" className="btn btn-hero">
             Login/Register

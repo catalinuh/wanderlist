@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { Logo, FormRow, Alert } from '../components';
 import { useAppContext } from '../context/appContext';
+import Wrapper from '../assets/wrappers/RegisterPage';
 
 const initialState = {
   name: '',
@@ -59,7 +60,7 @@ const Register = () => {
   }, [user, navigate]);
 
   return (
-    <div className="full-page">
+    <Wrapper className="full-page">
       <form className="form" onSubmit={onSubmit}>
         <Logo />
         <h3>{isMember ? 'Login' : 'Register'}</h3>
@@ -98,7 +99,7 @@ const Register = () => {
           </button>
         </p>
       </form>
-    </div>
+    </Wrapper>
   );
 };
 
