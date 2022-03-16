@@ -24,7 +24,6 @@ const AddExp = () => {
       displayAlert();
       return;
     }
-    console.log('create job');
   };
 
   const handleExpInput = (e) => {
@@ -36,7 +35,7 @@ const AddExp = () => {
   return (
     <Wrapper>
       <form className="form">
-        <h3>{isEditing ? 'edit job' : 'add job'} </h3>
+        <h3>{isEditing ? 'edit experience' : 'add experience'} </h3>
         {showAlert && <Alert />}
 
         {/* location */}
@@ -86,14 +85,19 @@ const AddExp = () => {
           />
 
           {/* journal entry */}
-          <label htmlFor="journalEntry">Journal Entry</label>
-          <textarea
-            type="textarea"
-            id="journalEntry"
-            name="journalEntry"
-            value={journalEntry}
-            onChange={handleExpInput}
-          />
+          <div className="journal-entry">
+            <label htmlFor="journalEntry" className="form-label">
+              Journal Entry
+            </label>
+            <textarea
+              type="textarea"
+              id="journalEntry"
+              name="journalEntry"
+              value={journalEntry}
+              onChange={handleExpInput}
+              className="form-input"
+            />
+          </div>
 
           <div className="btn-container">
             <button

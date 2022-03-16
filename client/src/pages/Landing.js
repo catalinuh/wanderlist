@@ -35,7 +35,7 @@ const Landing = () => {
             Login/Register
           </Link>
         </div>
-        <img src={main} alt="job hunt" className="img main-img" />
+        <img src={main} alt="woman on an adventure" className="img main-img" />
       </div>
     </Wrapper>
   );

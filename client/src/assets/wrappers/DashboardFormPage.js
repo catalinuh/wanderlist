@@ -29,6 +29,9 @@ const Wrapper = styled.section`
     height: 35px;
     margin-top: 1rem;
   }
+  textarea.form-input {
+    height: 150px;
+  }
   .btn-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -51,7 +54,11 @@ const Wrapper = styled.section`
       align-items: center;
       column-gap: 1rem;
     }
+    .journal-entry {
+      grid-column: 1 / span 2;
+    }
     .btn-container {
+      grid-column: 1 / span 2;
       margin-top: 0;
     }
   }
@@ -61,6 +68,12 @@ const Wrapper = styled.section`
     }
     .form-center button {
       margin-top: 0;
+    }
+    .journal-entry {
+      grid-column: 1 / span 3;
+    }
+    .btn-container {
+      grid-column: 1 / span 3;
     }
   }
 `;
