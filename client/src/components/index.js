@@ -8,6 +8,7 @@ import FormRowSelect from './FormRowSelect';
 import Loading from './Loading';
 import Logo from '../components/Logo';
 import Navbar from './Navbar';
+import PageBtnContainer from './PageBtnContainer';
 import SearchContainer from './SearchContainer';
 import SmallSidebar from './SmallSidebar';
 import StatsContainer from './StatsContainer';
@@ -24,6 +25,7 @@ export {
   Loading,
   Logo,
   Navbar,
+  PageBtnContainer,
   SearchContainer,
   SmallSidebar,
   StatsContainer,

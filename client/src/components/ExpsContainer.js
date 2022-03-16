@@ -2,6 +2,7 @@ import { useAppContext } from '../context/appContext';
 import { useEffect } from 'react';
 import Loading from './Loading';
 import Experience from './Experience';
+import PageBtnContainer from './PageBtnContainer';
 import Wrapper from '../assets/wrappers/ExpsContainer';
 
 const ExpsContainer = () => {
@@ -43,7 +44,7 @@ const ExpsContainer = () => {
           return <Experience key={exp._id} {...exp} />;
         })}
       </div>
-      {numOfPages > 1 && 'Pagination goes here'}
+      {numOfPages > 1 && <PageBtnContainer />}
     </Wrapper>
   );
 };
