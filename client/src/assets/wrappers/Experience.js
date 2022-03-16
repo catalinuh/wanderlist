@@ -9,7 +9,7 @@ const Wrapper = styled.article`
 
   header {
     padding: 1rem 1.5rem;
-    border-bottom: 1px solid var(--grey-100);
+    border-bottom: 1px solid var(--brown-100);
     display: grid;
     grid-template-columns: auto 1fr;
     align-items: center;
@@ -37,7 +37,7 @@ const Wrapper = styled.article`
     p {
       margin: 0;
       text-transform: capitalize;
-      color: var(--grey-400);
+      color: var(--brown-400);
       letter-spacing: var(--letterSpacing);
     }
   }

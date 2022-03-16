@@ -48,13 +48,13 @@ const Wrapper = styled.aside`
   .nav-link {
     display: flex;
     align-items: center;
-    color: var(--grey-500);
+    color: var(--brown-500);
     padding: 1rem 0;
     text-transform: capitalize;
     transition: var(--transition);
   }
   .nav-link:hover {
-    color: var(--grey-900);
+    color: var(--brown-900);
   }
   .nav-link:hover .icon {
     color: var(--primary-500);
@@ -67,7 +67,7 @@ const Wrapper = styled.aside`
     transition: var(--transition);
   }
   .active {
-    color: var(--grey-900);
+    color: var(--brown-900);
   }
   .active .icon {
     color: var(--primary-500);

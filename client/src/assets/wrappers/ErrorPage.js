@@ -16,7 +16,7 @@ const Wrapper = styled.main`
   p {
     margin-top: 0;
     margin-bottom: 0.5rem;
-    color: var(--grey-500);
+    color: var(--brown-500);
   }
   a {
     color: var(--primary-500);

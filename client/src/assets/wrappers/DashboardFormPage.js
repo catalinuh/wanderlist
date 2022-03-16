@@ -40,7 +40,7 @@ const Wrapper = styled.section`
     }
   }
   .clear-btn {
-    background: var(--grey-500);
+    background: var(--brown-500);
   }
   .clear-btn:hover {
     background: var(--black);

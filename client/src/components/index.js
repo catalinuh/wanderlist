@@ -1,8 +1,8 @@
 import Alert from './Alert';
 import BigSidebar from './BigSidebar';
 import Experience from './Experience';
-import ExpsContainer from './ExpsContainer';
 import ExperienceInfo from './ExperienceInfo';
+import ExpsContainer from './ExpsContainer';
 import FormRow from './FormRow';
 import FormRowSelect from './FormRowSelect';
 import Loading from './Loading';
@@ -18,8 +18,8 @@ export {
   Alert,
   BigSidebar,
   Experience,
-  ExpsContainer,
   ExperienceInfo,
+  ExpsContainer,
   FormRow,
   FormRowSelect,
   Loading,

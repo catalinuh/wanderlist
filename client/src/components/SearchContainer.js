@@ -1,5 +1,6 @@
 import { FormRow, FormRowSelect } from '.';
 import { useAppContext } from '../context/appContext';
+import Wrapper from '../assets/wrappers/SearchContainer';
 
 const SearchContainer = () => {
   const { isLoading, search, handleChange, clearFilters, sort, sortOptions } =
@@ -16,7 +17,7 @@ const SearchContainer = () => {
   };
 
   return (
-    <div>
+    <Wrapper>
       <form className="form">
         <h4>search form</h4>
 
@@ -47,7 +48,7 @@ const SearchContainer = () => {
           </button>
         </div>
       </form>
-    </div>
+    </Wrapper>
   );
 };
 
