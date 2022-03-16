@@ -30,25 +30,26 @@ const Experience = ({
         <div className="content-center">
           <ExperienceInfo icon={<FaLocationArrow />} text={location} />
         </div>
+
+        <footer>
+          <div className="actions">
+            <Link
+              to="/add-experience"
+              onClick={() => setEditExp(_id)}
+              className="btn edit-btn"
+            >
+              Edit
+            </Link>
+            <button
+              type="button"
+              className="btn delete-btn"
+              onClick={() => deleteExp(_id)}
+            >
+              Delete
+            </button>
+          </div>
+        </footer>
       </div>
-      <footer>
-        <div className="actions">
-          <Link
-            to="/add-experience"
-            onClick={() => setEditExp(_id)}
-            className="btn edit-btn"
-          >
-            Edit
-          </Link>
-          <button
-            type="button"
-            className="btn delete-btn"
-            onClick={() => deleteExp(_id)}
-          >
-            Delete
-          </button>
-        </div>
-      </footer>
     </Wrapper>
   );
 };

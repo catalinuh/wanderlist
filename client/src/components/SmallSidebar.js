@@ -8,19 +8,21 @@ const SmallSidebar = () => {
   const { showSidebar, toggleSidebar } = useAppContext();
 
   return (
-    <Wrapper
-      className={
-        showSidebar ? 'sidebar-container show-sidebar' : 'sidebar-container'
-      }
-    >
-      <div className="content">
-        <button className="close-btn" onClick={toggleSidebar}>
-          <FaTimes />
-        </button>
-        <header>
-          <Logo />
-        </header>
-        <NavLinks toggleSidebar={toggleSidebar} />
+    <Wrapper>
+      <div
+        className={
+          showSidebar ? 'sidebar-container show-sidebar' : 'sidebar-container'
+        }
+      >
+        <div className="content">
+          <button className="close-btn" onClick={toggleSidebar}>
+            <FaTimes />
+          </button>
+          <header>
+            <Logo />
+          </header>
+          <NavLinks toggleSidebar={toggleSidebar} />
+        </div>
       </div>
     </Wrapper>
   );
