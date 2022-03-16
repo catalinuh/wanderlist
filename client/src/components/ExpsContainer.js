@@ -2,6 +2,7 @@ import { useAppContext } from '../context/appContext';
 import { useEffect } from 'react';
 import Loading from './Loading';
 import Experience from './Experience';
+import Wrapper from '../assets/wrappers/ExpsContainer';
 
 const ExpsContainer = () => {
   const {
@@ -33,7 +34,7 @@ const ExpsContainer = () => {
   }
 
   return (
-    <div>
+    <Wrapper>
       <h5>
         {totalExps} experience{experiences.length > 1 && 's'} found
       </h5>
@@ -43,7 +44,7 @@ const ExpsContainer = () => {
         })}
       </div>
       {numOfPages > 1 && 'Pagination goes here'}
-    </div>
+    </Wrapper>
   );
 };
 

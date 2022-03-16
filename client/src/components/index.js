@@ -5,10 +5,13 @@ import ExpsContainer from './ExpsContainer';
 import ExperienceInfo from './ExperienceInfo';
 import FormRow from './FormRow';
 import FormRowSelect from './FormRowSelect';
+import Loading from './Loading';
 import Logo from '../components/Logo';
 import Navbar from './Navbar';
 import SearchContainer from './SearchContainer';
 import SmallSidebar from './SmallSidebar';
+import StatsContainer from './StatsContainer';
+import StatItem from './StatItem';
 
 export {
   Alert,
@@ -18,8 +21,11 @@ export {
   ExperienceInfo,
   FormRow,
   FormRowSelect,
+  Loading,
   Logo,
   Navbar,
   SearchContainer,
   SmallSidebar,
+  StatsContainer,
+  StatItem,
 };
