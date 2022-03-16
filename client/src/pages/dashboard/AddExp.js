@@ -19,6 +19,7 @@ const AddExp = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    console.log('u pressed submit!');
 
     if (!experienceLocation || !startDate || !endDate) {
       displayAlert();
