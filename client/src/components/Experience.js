@@ -14,13 +14,35 @@ const Experience = ({
   notablePlaces,
   journalEntry,
 }) => {
+  const handleClick = () => {
+    console.log('u clicked experience!', _id);
+  };
+
   const { setEditExp, deleteExp } = useAppContext();
   return (
     <Wrapper>
       <header>
-        <div className="main-icon">{location.charAt(0)}</div>
+        <div className="main-icon">
+          <Link
+            to={`/all-experiences/${_id}`}
+            className="main-icon"
+            onClick={handleClick}
+            state={{ _id }}
+          >
+            {location.charAt(0)}
+          </Link>
+        </div>
         <div className="info">
-          <h5>{location}</h5>
+          <h5>
+            <Link
+              to={`/all-experiences/${_id}`}
+              className="single-exp"
+              onClick={handleClick}
+              state={{ _id }}
+            >
+              {location}
+            </Link>
+          </h5>
           <p>{`${moment(startDate).format('MMM Do, YYYY')} - ${moment(
             endDate
           ).format('MMM Do, YYYY')}`}</p>

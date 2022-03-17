@@ -120,6 +120,14 @@ const reducer = (state, action) => {
         totalExps: action.payload.totalExps,
         numOfPages: action.payload.numOfPages,
       };
+    case 'GET_SINGLE_EXP_BEGIN':
+      return { ...state, isLoading: true, showAlert: false };
+    case 'GET_SINGLE_EXP_SUCCESS':
+      return {
+        ...state,
+        isLoading: false,
+        experience: action.payload.experience,
+      };
     case 'SET_EDIT_EXP':
       const experience = state.experiences.find(
         (exp) => exp._id === action.payload.id

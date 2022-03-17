@@ -19,6 +19,8 @@ import {
   CREATE_EXP_ERROR,
   GET_EXPS_BEGIN,
   GET_EXPS_SUCCESS,
+  GET_SINGLE_EXP_BEGIN,
+  GET_SINGLE_EXP_SUCCESS,
   SET_EDIT_EXP,
   DELETE_EXP_BEGIN,
   EDIT_EXP_BEGIN,
@@ -52,6 +54,7 @@ const initialState = {
   pictures: [],
   notablePlaces: [],
   journalEntry: '',
+  experience: {},
   experiences: [],
   totalExps: 0,
   numOfPages: 1,
@@ -237,6 +240,26 @@ const AppProvider = ({ children }) => {
     clearAlert();
   };
 
+  const getSingleExp = async (id) => {
+    let url = `/experiences/${id}`;
+
+    dispatch({ type: GET_SINGLE_EXP_BEGIN });
+    try {
+      const { data } = await authFetch(url);
+      const { experience } = data;
+      dispatch({
+        type: GET_SINGLE_EXP_SUCCESS,
+        payload: {
+          experience,
+        },
+      });
+    } catch (error) {
+      console.log(error.response);
+      // logoutUser();
+    }
+    clearAlert();
+  };
+
   const setEditExp = (id) => {
     dispatch({ type: SET_EDIT_EXP, payload: { id } });
   };
@@ -324,6 +347,7 @@ const AppProvider = ({ children }) => {
         clearValues,
         createExp,
         getExps,
+        getSingleExp,
         setEditExp,
         editExp,
         deleteExp,

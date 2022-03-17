@@ -7,6 +7,29 @@ const Wrapper = styled.article`
   grid-template-rows: 1fr auto;
   box-shadow: var(--shadow-2);
 
+  a.single-exp:link,
+  a.single-exp:visited,
+  a.single-exp:active {
+    text-decoration: none;
+    color: var(--brown-900);
+  }
+
+  a.single-exp:hover {
+    color: var(--brown-400);
+  }
+
+  .main-icon:link,
+  .main-icon:active,
+  .main-icon:visited {
+    text-decoration: none;
+    color: var(--white);
+  }
+
+  .main-icon:hover {
+    text-decoration: none;
+    color: var(--brown-900);
+  }
+
   header {
     padding: 1rem 1.5rem;
     border-bottom: 1px solid var(--brown-100);

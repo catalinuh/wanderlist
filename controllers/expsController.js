@@ -48,6 +48,17 @@ const getAllExps = async (req, res) => {
   res.status(StatusCodes.OK).json({ experiences, totalExps, numOfPages });
 };
 
+const getSingleExp = async (req, res) => {
+  const { id } = req.params;
+  const experience = await Experience.findOne({ _id: id });
+
+  if (!experience) throw new NotFoundError(`No experience with id ${id} found`);
+
+  checkPermissions(req.user, experience.createdBy);
+
+  res.status(StatusCodes.OK).json({ experience });
+};
+
 const updateExp = async (req, res) => {
   const { id: expId } = req.params;
 
@@ -92,12 +103,8 @@ const updateExp = async (req, res) => {
 
 const deleteExp = async (req, res) => {
   const { id } = req.params;
-  console.log('id!!!!: ', id);
   const experience = await Experience.findOne({ _id: id });
-  console.log(experience);
   if (!experience) throw new NotFoundError(`No experience with id ${id} found`);
-  console.log('req.user: ', req.user);
-  console.log('experience.createdBy: ', experience.createdBy);
   checkPermissions(req.user, experience.createdBy);
 
   await experience.remove();
@@ -108,4 +115,4 @@ const showStats = async (req, res) => {
   res.send('show stats');
 };
 
-export { createExp, deleteExp, getAllExps, updateExp, showStats };
+export { createExp, getAllExps, getSingleExp, deleteExp, updateExp, showStats };

@@ -5,6 +5,7 @@ import {
   AllExps,
   Profile,
   SharedLayout,
+  SingleExp,
   Stats,
 } from './pages/dashboard';
 
@@ -24,6 +25,7 @@ function App() {
           <Route path="all-experiences" element={<AllExps />} />
           <Route path="add-experience" element={<AddExp />} />
           <Route path="profile" element={<Profile />} />
+          <Route path="all-experiences/:experienceId" element={<SingleExp />} />
         </Route>
         <Route path="/register" element={<Register />} />
         <Route path="/landing" element={<Landing />} />
