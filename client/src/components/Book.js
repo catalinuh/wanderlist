@@ -41,7 +41,9 @@ const Book = ({ experience }) => {
             <h3>Thoughts</h3>
             {journalEntry}
           </div>
-          <div className="page">End</div>
+          <div className="page">
+            <h1>End</h1>
+          </div>
         </HTMLFlipBook>
       </div>
     </Wrapper>
