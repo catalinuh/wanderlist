@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useAppContext } from '../../context/appContext';
-import { StatsContainer, Loading } from '../../components';
+import { MapContainer, Loading } from '../../components';
 
 const Stats = () => {
   const { showStats, isLoading } = useAppContext();
@@ -14,7 +14,7 @@ const Stats = () => {
 
   return (
     <>
-      <StatsContainer />
+      <MapContainer />
     </>
   );
 };

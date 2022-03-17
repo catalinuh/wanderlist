@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import Book from '../../components/Book';
 import { useAppContext } from '../../context/appContext';
 
 const SingleExp = () => {
@@ -14,7 +15,7 @@ const SingleExp = () => {
 
   return (
     <div>
-      <h2>{experience.location}</h2>
+      <Book experience={experience} />
     </div>
   );
 };

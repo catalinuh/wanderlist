@@ -6,7 +6,7 @@ import {
   Profile,
   SharedLayout,
   SingleExp,
-  Stats,
+  MyMap,
 } from './pages/dashboard';
 
 function App() {
@@ -21,7 +21,7 @@ function App() {
             </ProtectedRoute>
           }
         >
-          <Route index element={<Stats />} />
+          <Route index element={<MyMap />} />
           <Route path="all-experiences" element={<AllExps />} />
           <Route path="add-experience" element={<AddExp />} />
           <Route path="profile" element={<Profile />} />
