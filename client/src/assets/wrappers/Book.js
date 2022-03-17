@@ -21,7 +21,7 @@ const Wrapper = styled.section`
   .book {
     margin: 0 auto;
   }
-  .demoPage {
+  .page {
     padding: 40px;
     padding-top: 40px;
   }
@@ -36,7 +36,7 @@ const Wrapper = styled.section`
       font-size: 28px;
       background-color: var(--primary-200);
     }
-    .demoPage {
+    .page {
       padding: 0px;
     }
   }

@@ -1,6 +1,8 @@
 import moment from 'moment';
 import { FaLocationArrow } from 'react-icons/fa';
 import { AiFillPicture } from 'react-icons/ai';
+import { GiStoneTower } from 'react-icons/gi';
+import { IoIosJournal } from 'react-icons/io';
 import { Link } from 'react-router-dom';
 import { useAppContext } from '../context/appContext';
 import ExperienceInfo from './ExperienceInfo';
@@ -51,9 +53,9 @@ const Experience = ({
       <div className="content">
         <div className="content-center">
           <ExperienceInfo icon={<FaLocationArrow />} text={location} />
-          <ExperienceInfo icon={<AiFillPicture />} text={pictures} />
-          <ExperienceInfo icon={<AiFillPicture />} text={notablePlaces} />
-          <ExperienceInfo icon={<AiFillPicture />} text={journalEntry} />
+          <ExperienceInfo icon={<AiFillPicture />} text={'Pictures'} />
+          <ExperienceInfo icon={<GiStoneTower />} text={'Notable Places'} />
+          <ExperienceInfo icon={<IoIosJournal />} text={'Journal Entry'} />
         </div>
 
         <footer>
