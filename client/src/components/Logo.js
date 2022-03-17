@@ -1,9 +1,7 @@
-const Logo = ({ smaller }) => {
+const Logo = ({ size }) => {
   return (
     <div>
-      <h2 className={smaller ? 'title logo smaller' : 'title logo'}>
-        Wanderlist
-      </h2>
+      <h2 className={`title logo ${size}`}>Wanderlist</h2>
     </div>
   );
 };

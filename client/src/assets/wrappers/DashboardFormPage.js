@@ -32,6 +32,17 @@ const Wrapper = styled.section`
   textarea.form-input {
     height: 150px;
   }
+  .icons {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-evenly;
+  }
+  .icon {
+    font-size: 5vw;
+  }
+  .icon:hover {
+    cursor: pointer;
+  }
   .btn-container {
     display: grid;
     grid-template-columns: 1fr 1fr;

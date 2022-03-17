@@ -19,7 +19,7 @@ const SmallSidebar = () => {
             <FaTimes />
           </button>
           <header>
-            <Logo />
+            <Logo size={'bigger'} />
           </header>
           <NavLinks toggleSidebar={toggleSidebar} />
         </div>

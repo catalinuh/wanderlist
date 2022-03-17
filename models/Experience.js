@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { PictureSchema } from './Picture.js';
 
 const ExperienceSchema = new mongoose.Schema({
   location: {
@@ -15,7 +16,7 @@ const ExperienceSchema = new mongoose.Schema({
     required: [true, 'Please tell us when you got back from this trip!'],
   },
   pictures: {
-    type: [String],
+    type: [PictureSchema],
   },
   notablePlaces: {
     type: [String],

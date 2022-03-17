@@ -15,7 +15,7 @@ const BigSidebar = () => {
       >
         <div className="content">
           <header>
-            <Logo smaller={true} />
+            <Logo size={'smaller'} />
           </header>
           <NavLinks />
         </div>

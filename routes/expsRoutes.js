@@ -12,5 +12,6 @@ import {
 router.route('/').post(createExp).get(getAllExps);
 router.route('/stats').get(showStats);
 router.route('/:id').delete(deleteExp).patch(updateExp);
+// router.route('/upload').post(uploadFile);
 
 export default router;

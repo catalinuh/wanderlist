@@ -20,10 +20,15 @@ h2.title {
   font-family: 'Satisfy', cursive;
   color: #da8;
   font-size: 50px;
+  margin: 0 auto;
 }
 
 h2.title.logo.smaller {
   font-size: 40px;
+}
+
+h2.title.logo.bigger {
+  font-size: 60px;
 }
 
 *,

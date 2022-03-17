@@ -1,3 +1,10 @@
+// import {
+//   GiPalmTree,
+//   GiMountainRoad,
+//   GiModernCity,
+//   GiFarmTractor,
+//   GiBriefcase,
+// } from 'react-icons/gi';
 import { FormRow, Alert } from '../../components';
 import { useAppContext } from '../../context/appContext';
 import Wrapper from '../../assets/wrappers/DashboardFormPage';
@@ -32,6 +39,10 @@ const AddExp = () => {
     const value = e.target.value;
     handleChange({ name, value });
   };
+
+  // const iconSelect = (e) => {
+  //   console.log('u clicked an icon!', e.target.value);
+  // };
 
   return (
     <Wrapper>
@@ -99,6 +110,22 @@ const AddExp = () => {
               className="form-input"
             />
           </div>
+
+          {/* icon selection */}
+          {/* <div className="icon-select">
+            <label className="form-label">Journal Entry</label>
+            <div className="icons">
+              <GiPalmTree
+                className="icon"
+                value="test"
+                onClick={(e, value) => iconSelect(e, value)}
+              />
+              <GiMountainRoad className="icon" onClick={iconSelect} />
+              <GiModernCity className="icon" onClick={iconSelect} />
+              <GiFarmTractor className="icon" onClick={iconSelect} />
+              <GiBriefcase className="icon" onClick={iconSelect} />
+            </div>
+          </div> */}
 
           <div className="btn-container">
             <button
